@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+
+<!-- يجعل العرض مثل تطبيق على الهاتف -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>Admin rechargment </title>
+
+<style>
+/* إزالة أي فراغات */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ملء الشاشة بالكامل */
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
+}
+
+/* حاوية رئيسية بترتيب عمودي */
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+/* iframe يملأ معظم المساحة */
+iframe {
+  width: 100%;
+  flex: 1;
+  border: none;
+  display: block;
+}
+
+/* تذييل المطور */
+.developer-footer {
+  background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+  color: white;
+  padding: 12px 16px;
+  text-align: center;
+  font-size: 14px;
+  border-top: 2px solid #3949ab;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+/* اسم المطور */
+.developer-name {
+  font-weight: bold;
+  font-size: 15px;
+  color: #bbdefb;
+  letter-spacing: 0.5px;
+}
+
+/* شارة المطور */
+.developer-badge {
+  display: inline-block;
+  background: #3949ab;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-right: 8px;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+/* تأثيرات تفاعلية */
+.developer-footer:hover {
+  background: linear-gradient(135deg, #283593 0%, #1a237e 100%);
+}
+
+/* تحسينات للهواتف */
+@media (max-width: 480px) {
+  .developer-footer {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  
+  .developer-name {
+    font-size: 14px;
+  }
+  
+  .developer-badge {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+}
+
+/* رسومية صغيرة */
+.developer-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background: #bbdefb;
+  border-radius: 50%;
+  margin-left: 8px;
+  vertical-align: middle;
+  position: relative;
+}
+
+.developer-icon:after {
+  content: "</>";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 8px;
+  font-weight: bold;
+  color: #1a237e;
+}
+
+/* تأثير ظهور تدريجي */
+.fade-in {
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+<div class="container fade-in">
+  <!-- المحتوى الرئيسي -->
+  <iframe 
+    src="https://mafya.icu/admin/c.php"
+    allow="fullscreen"
+    loading="eager">
+  </iframe>
+  
+  <!-- تذييل المطور -->
+  <div class="developer-footer">
+    <span class="developer-badge">مبرمج</span>
+    <span class="developer-name">Mike Torino</span>
+    <span class="developer-icon"></span>
+  </div>
+</div>
+
+<script>
+// إضافة تأثير تفاعلي بسيط
+document.addEventListener('DOMContentLoaded', function() {
+  const footer = document.querySelector('.developer-footer');
+  
+  // تأثير عند النقر
+  footer.addEventListener('click', function() {
+    this.style.transform = 'scale(0.98)';
+    setTimeout(() => {
+      this.style.transform = 'scale(1)';
+    }, 150);
+  });
+  
+  // تتبع الوقت وعرضه في بعض الأحيان
+  let showTime = false;
+  footer.addEventListener('dblclick', function() {
+    showTime = !showTime;
+    updateFooterTime();
+  });
+  
+  function updateFooterTime() {
+    if (showTime) {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('ar-EG');
+      footer.innerHTML = `<span class="developer-badge">الوقت</span>${timeStr}<span class="developer-icon"></span>`;
+    } else {
+      footer.innerHTML = `<span class="developer-badge">مبرمج</span><span class="developer-name">Mike Torino</span><span class="developer-icon"></span>`;
+    }
+  }
+  
+  // تحديث الوقت كل دقيقة إذا كان معروضا
+  setInterval(() => {
+    if (showTime) {
+      updateFooterTime();
+    }
+  }, 60000);
+});
+</script>
+</body>
+</html>
